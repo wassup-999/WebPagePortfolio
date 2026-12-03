@@ -35,6 +35,66 @@
 
 export const projects = [
   {
+    id: "microbe-ops",
+    title: "Microbe OPS",
+    summary:
+      "Estrategia por turnos 2D en Unity 6: glóbulos blancos contra bacterias, modo online autoritativo y UI Toolkit.",
+    description: [
+      "Microbe OPS es un juego 2D de estrategia por turnos con temática biológica, desarrollado en Unity 6 (6000.3.23f1). Glóbulos blancos y bacterias se enfrentan en un tablero de 12×6; cada jugador esconde cinco organismos y un dado de 9 caras decide la acción de cada turno.",
+      "El proyecto incluye modos contra la IA, local y online 1 contra 1. En el modo online la partida se resuelve con autoridad en el servidor mediante un módulo de Unity Cloud Code: el dado, los turnos, el reloj y el tablero rival los controla el servidor para evitar trampas.",
+      "Mi participación se centró en el modo online, la pantalla «Cómo jugar» con UI Toolkit, el despliegue del módulo en Unity Gaming Services con integración continua, y en la corrección de errores y ajustes de las reglas del núcleo y del gameplay.",
+    ],
+    engine: "Unity",
+    genre: "Estrategia por turnos 2D",
+    year: "2026",
+    status: "En desarrollo",
+    role: "Programador de sistemas online y UI",
+    team: "Proyecto colaborativo · repositorio de Diego27SEN",
+    technologies: [
+      "Unity 6",
+      "C#",
+      "UI Toolkit",
+      "Unity Gaming Services",
+      "Cloud Code",
+      "GitHub Actions",
+    ],
+    responsibilities: [
+      "Implementación del modo online 1 contra 1: cliente, lobby y sincronización de la partida.",
+      "Conexión del juego con Unity Gaming Services y el módulo de Cloud Code.",
+      "Pantalla «Cómo jugar» con UI Toolkit: UXML/USS, controlador y escena.",
+      "Despliegue del módulo en UGS y flujo de integración continua con GitHub Actions.",
+      "Corrección de errores y ajustes en las reglas del núcleo, el tablero, el dado, la IA y el Gamemanager.",
+    ],
+    mechanics: [
+      "Tablero de 12×6 con cinco organismos ocultos por jugador.",
+      "Dado de 9 caras: disparos, misil de 2×2 o reubicación con curación.",
+      "Turnos de 30 segundos y victoria al eliminar todos los organismos rivales.",
+      "Modos contra IA, local y online 1 contra 1 con autoridad del servidor.",
+      "Lobby online y pantalla «Cómo jugar» construidos con UI Toolkit.",
+    ],
+    cover: "assets/images/projects/microbe-ops/cover.jpg",
+    coverAlt: "Portada pixel art de Microbe OPS con un glóbulo blanco y una bacteria enfrentados",
+    gallery: [
+      {
+        src: "assets/images/projects/microbe-ops/gallery-01.jpg",
+        alt: "Fondo de batalla del tablero de Microbe OPS",
+      },
+      {
+        src: "assets/images/projects/microbe-ops/gallery-02.jpg",
+        alt: "Pantalla de carga pixel art con glóbulos blancos y bacterias",
+      },
+    ],
+    galleryNote: "Arte y pantallas oficiales del repositorio del proyecto.",
+    videos: [],
+    links: {
+      repo: "https://github.com/Diego27SEN/Microbe_OPS",
+      play: "",
+    },
+    accent: "#5fd99a",
+    provisional: false,
+  },
+
+  {
     id: "the-angels-of-the-road",
     title: "The Angels of the Road",
     summary:

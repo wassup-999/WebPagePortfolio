@@ -36,11 +36,12 @@ sin proceso de compilación y sin backend. Funciona directamente en **GitHub Pag
 
 ## Estado actual
 
-El sitio ya utiliza los datos reales del autor y los dos proyectos públicos en los que ha
+El sitio ya utiliza los datos reales del autor y los tres proyectos públicos en los que ha
 participado:
 
 | Proyecto | Motor | Género | Año | Enlace |
 | --- | --- | --- | --- | --- |
+| Microbe OPS | Unity | Estrategia por turnos 2D | 2026 | [Diego27SEN/Microbe_OPS](https://github.com/Diego27SEN/Microbe_OPS) |
 | The Angels of the Road | Unity | Plataformas 2D | 2025 | [sowTecsup/TheAngelOfTheRoad](https://github.com/sowTecsup/TheAngelOfTheRoad) |
 | Ecos de Tinta | Unity | Beat 'em up 2.5D | 2026 | [HaxBv/EcosDeTinta](https://github.com/HaxBv/EcosDeTinta) |
 
@@ -63,8 +64,8 @@ están marcadas como reales (`provisional: false`).
   tecnologías, galería con miniaturas, nota sobre las imágenes, vídeos opcionales y enlace al
   repositorio o a la demo.
 - **Habilidades:** categorías con barras de nivel orientativas.
-- **Sobre mí:** retrato pendiente, enfoque de trabajo, intereses y objetivo personal.
-- **Contacto:** GitHub y correo configurados; LinkedIn e itch.io quedan como «Pendiente».
+- **Sobre mí:** perfil e intereses a un lado, forma de trabajo y objetivo personal al otro.
+- **Contacto:** GitHub, itch.io y correo configurados.
 - **Extras:** navegación fija, scroll suave, sección activa, barra de progreso, botón «volver
   arriba», animaciones de entrada, enlaces directos a proyectos (`#proyecto/<id>`) y pie de página.
 
@@ -91,7 +92,8 @@ WebPagePortfolio/
 │   ├── layout.css                 Header, hero, secciones, about, contacto y footer
 │   ├── components.css             Botones, chips, tarjetas, skills, modal y galería
 │   ├── animations.css             Entradas, flotación, diálogo y reduced-motion
-│   └── responsive.css             Breakpoints, menú móvil e impresión
+│   ├── responsive.css             Breakpoints, menú móvil e impresión
+│   └── pixel.css                  Capa pixel art: tipografías, bordes, sombras y scanlines
 │
 ├── js/
 │   ├── main.js                    Punto de entrada; inicializa los módulos
@@ -114,9 +116,12 @@ WebPagePortfolio/
     │   └── favicon.svg
     └── images/
         ├── hero-illustration.svg
-        ├── avatar-placeholder.svg
         ├── og-cover.png           Imagen para compartir en redes (1200×630)
         └── projects/
+            ├── microbe-ops/
+            │   ├── cover.jpg
+            │   ├── gallery-01.jpg
+            │   └── gallery-02.jpg
             ├── the-angels-of-the-road/
             │   ├── cover.webp
             │   ├── gallery-01.webp
@@ -134,7 +139,7 @@ WebPagePortfolio/
 - Los módulos de `js/modules/` no contienen datos personales ni de proyectos.
 - Para añadir un juego solo se edita `js/data/projects.js` (y se añaden sus imágenes).
 - Los estilos están separados por responsabilidad y se cargan en este orden: base → layout →
-  components → animations → responsive.
+  components → animations → responsive → pixel.
 - La ficha de proyecto se comunica con las tarjetas mediante el evento `project:open`, de modo que
   la lógica del modal está desacoplada del renderizado de tarjetas.
 
@@ -409,8 +414,8 @@ Edita `site.contact.links` en `js/config.js`:
 - Iconos disponibles: `github`, `linkedin`, `itch`, `mail`.
 - Puedes añadir o quitar tarjetas; el grid se adapta.
 
-Actualmente GitHub y el correo (`mailto:sebasquispeperez@gmail.com`) están configurados. Para activar
-LinkedIn o itch.io, rellena sus `url` y cambia `handle` por el dato real.
+Actualmente están configurados GitHub, itch.io (`https://itch.io/profile/wassup999`) y el correo
+(`mailto:sebasquispeperez@gmail.com`). LinkedIn se retiró del portafolio.
 
 ---
 
@@ -425,15 +430,11 @@ LinkedIn o itch.io, rellena sus `url` y cambia `handle` por el dato real.
 - Las imágenes actuales de los proyectos son **arte oficial de los repositorios**, adaptado a
   portada y galería. No son capturas de gameplay. La ficha lo indica con `galleryNote`.
 
-### Sustituir el retrato
+### Sección «Sobre mí»
 
-El retrato sigue siendo un marcador de posición:
-
-- Archivo actual: `assets/images/avatar-placeholder.svg` (600×700).
-- Sustitúyelo por una fotografía o ilustración propia.
-- Mantén el nombre si no quieres tocar rutas, o actualiza `index.html` y `photoLabel` en
-  `js/config.js`.
-- Cambia `photoLabel` de «Retrato pendiente» al texto que corresponda cuando uses una imagen real.
+La sección ya no utiliza retrato. El contenido se reparte en dos paneles: **Perfil** (párrafos e
+intereses) y **Forma de trabajo** (enfoque numerado y objetivo personal). Para cambiar los textos,
+edita `site.about` en `js/config.js`.
 
 ### Añadir capturas reales
 
@@ -493,33 +494,41 @@ No hay una lista fija de filtros que mantener. Si en el futuro quieres filtrar p
 (por ejemplo, `year` o `status`), añade una fila en `index.html` con `data-filter="year"`, replica
 la lógica de `buildFilterGroup` y amplía `matchesFilters` en `js/modules/projects.js`.
 
-Con los dos proyectos actuales, el filtro de motor solo muestra «Unity»; el de género muestra
-«Plataformas 2D» y «Beat 'em up 2.5D». Se ampliará automáticamente al añadir proyectos.
+Con los tres proyectos actuales, el filtro de motor solo muestra «Unity»; el de género muestra
+«Estrategia por turnos 2D», «Plataformas 2D» y «Beat 'em up 2.5D». Se ampliará automáticamente al
+añadir proyectos.
 
 ---
 
 ## Colores, tipografía y estilos
 
-Las variables globales están en `css/base.css`:
+Las variables base están en `css/base.css` y la identidad pixel art se define en `css/pixel.css`,
+que se carga al final:
 
 ```css
 :root {
-  --bg: #07080d;
-  --surface: #10131c;
-  --text: #f4f5fa;
-  --muted: #a8aec1;
+  --bg: #080811;
+  --surface: #121228;
+  --text: #f4f4ff;
+  --muted: #b7b7d6;
   --accent: #8b7bff;
   --teal: #45e0c8;
   --amber: #ffb86b;
-  --container: 1200px;
-  --radius: 16px;
-  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --radius: 0px;
+  --font-sans: "VT323", "Courier New", monospace;
+  --font-mono: "Silkscreen", "Courier New", monospace;
+  --font-display: "Silkscreen", "Courier New", monospace;
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
 }
 ```
 
+- La estética pixel art se apoya en bordes duros, sombras escalonadas (`box-shadow` sin difuminado),
+  esquinas rectas, rejilla y scanlines de fondo.
+- Las fuentes se cargan desde Google Fonts: **VT323** para lectura, **Silkscreen** para títulos y
+  etiquetas y **Press Start 2P** para botones y microetiquetas. Si prefieres evitar peticiones
+  externas, cambia las variables `--font-*` por pilas del sistema.
 - Cambia `--accent`, `--teal` y `--amber` para ajustar la identidad visual.
 - Los acentos por proyecto se definen en el campo `accent` de cada proyecto.
-- La tipografía usa la pila del sistema: no hay fuentes externas ni peticiones adicionales.
 - Los breakpoints principales están en `css/responsive.css`: 1120, 1024, 920, 720, 560 y 380 px.
 - El modo oscuro es el único tema, pero puedes añadir variables para un tema claro y aplicarlas con
   `[data-theme="light"]`.
@@ -580,7 +589,7 @@ El sitio incluye:
 - Imágenes con `alt`, iconos decorativos con `aria-hidden` y contraste revisado.
 - Respeto por `prefers-reduced-motion`: las animaciones se desactivan y el scroll deja de ser
   suave.
-- Sin fuentes externas, sin librerías y sin peticiones de red más allá de las imágenes.
+- Sin librerías; las únicas peticiones externas son las imágenes y las tipografías de Google Fonts.
 
 Recomendaciones al personalizar:
 
@@ -596,17 +605,19 @@ Recomendaciones al personalizar:
 
 Contenido que todavía falta y que **no se ha inventado**:
 
-- **Retrato del autor:** se mantiene el marcador `avatar-placeholder.svg` y la etiqueta «Retrato
-  pendiente».
 - **Capturas de gameplay:** las imágenes actuales son arte oficial de los repositorios, no capturas
   del juego en ejecución.
 - **Vídeos:** no hay vídeos publicados; el campo está preparado.
-- **Enlaces jugables:** ninguno de los dos proyectos tiene una demo o descarga pública enlazada.
-- **Redes:** LinkedIn e itch.io están sin configurar y se muestran como «Pendiente». El correo
-  `sebasquispeperez@gmail.com` ya está activo.
+- **Enlaces jugables:** ninguno de los tres proyectos tiene una demo o descarga pública enlazada.
+- **Redes:** GitHub, itch.io y el correo `sebasquispeperez@gmail.com` están activos. LinkedIn se
+  retiró del portafolio.
 
 Notas sobre los datos:
 
+- **Microbe OPS** se apoya en el repositorio `Diego27SEN/Microbe_OPS`. Las aportaciones documentadas
+  de `wassup-999` son el modo online (cliente, lobby y sincronización), la pantalla «Cómo jugar» con
+  UI Toolkit, el despliegue del módulo en Unity Gaming Services con CI y ajustes en el núcleo, el
+  tablero, el dado, la IA y el `Gamemanager`.
 - **The Angels of the Road** se apoya en el repositorio `sowTecsup/TheAngelOfTheRoad` y en los
   commits de `wassup-999` (movimiento y salto, `BoxCastAll`/Raycast, segunda mecánica,
   ScriptableObjects, `GameManager` y organización de escenas).
@@ -644,11 +655,13 @@ Notas sobre los datos:
 - **Iconos:** SVG propios inspirados en formas geométricas.
 - **Ilustración del hero y favicon:** recursos SVG creados para el sitio.
 - **Portadas y galerías de proyectos:** arte oficial de los repositorios
+  [`Diego27SEN/Microbe_OPS`](https://github.com/Diego27SEN/Microbe_OPS),
   [`sowTecsup/TheAngelOfTheRoad`](https://github.com/sowTecsup/TheAngelOfTheRoad) y
   [`HaxBv/EcosDeTinta`](https://github.com/HaxBv/EcosDeTinta), adaptado a 16:9 y etiquetado en la
   ficha como arte del proyecto. No son capturas de gameplay.
-- **Retrato:** marcador de posición pendiente de sustituir.
-- No se incluyen fuentes, librerías ni recursos de terceros que requieran atribución.
+- **Tipografías:** VT323, Silkscreen y Press Start 2P, disponibles en Google Fonts bajo licencia SIL
+  Open Font License.
+- No se incluyen librerías ni recursos de terceros que requieran atribución adicional.
 
 Añade aquí tu licencia preferida (por ejemplo, MIT para el código y «Todos los derechos
 reservados» para el contenido) cuando publiques el repositorio.

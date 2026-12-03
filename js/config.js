@@ -54,7 +54,6 @@ export const site = {
   },
 
   about: {
-    photoLabel: "Retrato pendiente",
     paragraphs: [
       "Soy Sebaztián Traviz Quispe Perez, programador de videojuegos. Mi base principal es Unity con C#; también tengo conocimientos básicos de C++ y he utilizado OpenGL y MySQL. Mi objetivo es desarrollar y aprender nuevas técnicas de programación para crear o contribuir en proyectos innovadores y de todo tipo de género.",
       "En los proyectos en los que he participado me he centrado en programación de gameplay: movimiento y salto, interacción con el entorno, cámara, UI y organización de escenas. En este portafolio documento mi contribución concreta en cada juego, apoyándome en los repositorios públicos y en el historial de commits.",
@@ -64,7 +63,9 @@ export const site = {
       "Programación de gameplay en Unity con C#",
       "Movimiento, salto y control de cámara",
       "Interacción con el entorno y UI",
+      "Sistemas online y UI Toolkit",
       "ScriptableObjects y organización de escenas",
+      "Trabajo con Git y repositorios compartidos",
     ],
     interests: [
       "Programación de gameplay",
@@ -80,9 +81,9 @@ export const site = {
 
   contact: {
     intro:
-      "Puedes escribirme por correo o revisar mi código y mis proyectos en GitHub.",
+      "Puedes escribirme por correo o revisar mis proyectos en GitHub e itch.io.",
     availability:
-      "Respondo por correo y también puedes revisar mis repositorios en GitHub. LinkedIn e itch.io se añadirán cuando estén disponibles.",
+      "Respondo por correo y también puedes revisar mis repositorios en GitHub y mi perfil de itch.io.",
     links: [
       {
         id: "github",
@@ -93,20 +94,12 @@ export const site = {
         hint: "Código y repositorios",
       },
       {
-        id: "linkedin",
-        label: "LinkedIn",
-        handle: "Por configurar",
-        url: "",
-        icon: "linkedin",
-        hint: "Perfil profesional (pendiente)",
-      },
-      {
         id: "itch",
         label: "itch.io",
-        handle: "Por configurar",
-        url: "",
+        handle: "wassup999",
+        url: "https://itch.io/profile/wassup999",
         icon: "itch",
-        hint: "Demos y juegos publicados (pendiente)",
+        hint: "Demos y juegos publicados",
       },
       {
         id: "email",

@@ -23,12 +23,21 @@
   <link rel="canonical" href="https://wassup-999.github.io/WebPagePortfolio/" />
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
 
-  <!-- Hojas de estilo ordenadas: base → layout → componentes → animaciones → responsive -->
+  <!-- Tipografías pixel art -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hojas de estilo ordenadas: base → layout → componentes → animaciones → responsive → pixel -->
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/pixel.css" />
 
   <script>
     // Permite ajustar estilos cuando JavaScript está disponible.
@@ -230,30 +239,21 @@
           <h2 id="about-title">Perfil y forma de trabajo</h2>
         </header>
 
-        <div class="about-grid">
-          <div class="about-media" data-reveal>
-            <figure class="portrait">
-              <img
-                src="assets/images/avatar-placeholder.svg"
-                alt="Retrato pendiente del desarrollador"
-                width="600"
-                height="700"
-                loading="lazy"
-              />
-              <figcaption class="portrait-tag" data-about="photoLabel">Retrato pendiente</figcaption>
-            </figure>
-            <div class="about-focus">
-              <p class="about-focus-label">Enfoque</p>
-              <ul class="focus-list" data-about-highlights></ul>
-            </div>
-          </div>
-
-          <div class="about-copy" data-reveal style="--reveal-delay: 100ms">
+        <div class="about-grid about-grid-profile">
+          <div class="about-panel about-profile" data-reveal>
+            <p class="about-focus-label">Perfil</p>
             <div class="prose" data-about-body></div>
 
             <div class="about-interests">
               <p class="about-interests-label">Intereses</p>
               <ul class="tag-list" data-about-interests></ul>
+            </div>
+          </div>
+
+          <div class="about-panel about-approach" data-reveal style="--reveal-delay: 100ms">
+            <p class="about-focus-label">Forma de trabajo</p>
+            <div class="about-focus">
+              <ul class="focus-list" data-about-highlights></ul>
             </div>
 
             <div class="about-quote" data-about="quote"></div>
@@ -267,7 +267,7 @@
       <div class="container">
         <header class="section-head section-head-center" data-reveal>
           <p class="section-index">04 — Contacto</p>
-          <h2 id="contact-title">Hablemos de videojuegos</h2>
+          <h2 id="contact-title">Hablemos</h2>
           <p class="section-lede" data-contact="intro"></p>
         </header>
 

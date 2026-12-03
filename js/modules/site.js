@@ -124,7 +124,6 @@ function renderAbout() {
       .join("");
   }
 
-  setText('[data-about="photoLabel"]', site.about.photoLabel);
   const quote = qs('[data-about="quote"]');
   if (quote) quote.textContent = site.about.quote;
 }
