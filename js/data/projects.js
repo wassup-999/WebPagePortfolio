@@ -68,7 +68,7 @@ export const projects = [
       "Game over con fundido rojo y vuelta al menú.",
     ],
     cover: "assets/images/projects/subway-extraction/cover.jpg",
-    coverAlt: "Portada pixel art de Subway Extraction con un tren, un superviviente con máscara de gas y zombis",
+    coverAlt: "Portada de Subway Extraction con un soldado armado en un túnel de metro abandonado",
     gallery: [],
     videos: [],
     links: {

@@ -437,9 +437,8 @@ Actualmente están configurados GitHub, itch.io (`https://itch.io/profile/wassup
 - Las imágenes se cargan con `loading="lazy"` salvo la ilustración del hero, que tiene prioridad.
 - Las imágenes de Microbe OPS, The Angels of the Road y Ecos de Tinta proceden de sus repositorios
   (arte oficial o capturas). Las de Valey Trip son capturas del proyecto, adaptadas a portada y
-  galería. La portada de Subway
-  Extraction es una ilustración pixel art creada para el portafolio porque su repositorio no incluye
-  imágenes.
+  galería. La portada de Subway Extraction es una ilustración del proyecto proporcionada para el
+  portafolio.
 
 ### Sección «Sobre mí»
 
@@ -620,8 +619,8 @@ Contenido que todavía falta y que **no se ha inventado**:
 - **Capturas de gameplay:** las imágenes de Microbe OPS, The Angels of the Road y Ecos de Tinta son
   arte de sus repositorios; las de Valey Trip son capturas del proyecto. No son capturas nuevas de
   gameplay.
-- **Portada de Subway Extraction:** el repositorio no incluye imágenes, así que la portada es una
-  ilustración pixel art creada para el portafolio.
+- **Portada de Subway Extraction:** el repositorio no incluye imágenes; la portada es una ilustración
+  del proyecto proporcionada para el portafolio.
 - **Vídeos:** no hay vídeos publicados; el campo está preparado.
 - **Enlaces jugables:** ninguno de los cinco proyectos tiene una demo o descarga pública enlazada.
 - **Redes:** GitHub, itch.io y el correo `sebasquispeperez@gmail.com` están activos. LinkedIn se
@@ -683,7 +682,7 @@ Notas sobre los datos:
   [`HaxBv/EcosDeTinta`](https://github.com/HaxBv/EcosDeTinta), adaptado a 16:9 y etiquetado en la
   ficha como arte del proyecto. La portada de
   [`wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC`](https://github.com/wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC)
-  es una ilustración pixel art creada para el portafolio porque el repositorio no incluye imágenes.
+  es una ilustración del proyecto proporcionada para el portafolio.
 - **Tipografías:** VT323, Silkscreen y Press Start 2P, disponibles en Google Fonts bajo licencia SIL
   Open Font License.
 - No se incluyen librerías ni recursos de terceros que requieran atribución adicional.
