@@ -35,6 +35,105 @@
 
 export const projects = [
   {
+    id: "subway-extraction-line-1-relic",
+    title: "Subway Extraction: Line 1 — Relic",
+    summary:
+      "Shooter de extracción en primera persona en Unreal Engine 5.7: zombis, gas tóxico y una línea de metro abandonada.",
+    description: [
+      "Subway Extraction: Line 1 — Relic es un shooter de extracción en primera persona desarrollado en Unreal Engine 5.7 con C++. La acción transcurre en una línea de metro abandonada, donde el jugador debe avanzar, sobrevivir a los enemigos y completar la extracción.",
+      "El proyecto incluye enemigos con comportamiento propio (común, rápido, tanque y mutante), árboles de comportamiento, daño y vida, botiquines, zonas de gas tóxico con máscara antigás, interacción con palancas, pantalla de game over y condición de victoria.",
+      "Mi trabajo se centró en la IA y las variantes de enemigos, el sistema de daño y vida, las zonas de peligro y la máscara de gas, los botiquines, la interfaz de game over, el disparador de victoria y la construcción y el bloqueo de la escena.",
+    ],
+    engine: "Unreal Engine",
+    genre: "Shooter de extracción · Zombis",
+    year: "2026",
+    status: "Proyecto final",
+    role: "Programador de gameplay e IA",
+    team: "Proyecto colaborativo · repositorio de wassup-999",
+    technologies: ["Unreal Engine 5.7", "C++", "Blueprints", "Behavior Trees", "UMG", "Git"],
+    responsibilities: [
+      "IA de enemigos con Behavior Trees: común, rápido, tanque y mutante.",
+      "Sistema de daño, vida del jugador y botiquines.",
+      "Zonas de gas tóxico y recogida/uso de la máscara antigás.",
+      "Pantalla de Game Over, fundido rojo y retorno al menú.",
+      "Disparador de victoria, interacción con palancas y bloqueo de la escena.",
+      "Ajustes de animación y comportamiento de los enemigos.",
+    ],
+    mechanics: [
+      "Combate en primera persona contra oleadas de zombis.",
+      "Variantes de enemigo con velocidades, resistencia y ataques distintos.",
+      "Gas tóxico que obliga a encontrar y equipar una máscara.",
+      "Botiquines para recuperar vida y gestionar el riesgo.",
+      "Extracción: activar el objetivo y sobrevivir para ganar.",
+      "Game over con fundido rojo y vuelta al menú.",
+    ],
+    cover: "assets/images/projects/subway-extraction/cover.jpg",
+    coverAlt: "Portada pixel art de Subway Extraction con un tren, un superviviente con máscara de gas y zombis",
+    gallery: [],
+    videos: [],
+    links: {
+      repo: "https://github.com/wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC",
+      play: "",
+    },
+    accent: "#ff5b5b",
+    provisional: false,
+  },
+
+  {
+    id: "valey-trip",
+    title: "Valey Trip",
+    summary:
+      "Paseo en primera persona por una aldea medieval en Unity 6.3: ciclo día/noche, VFX, postprocesado y menús con UI Toolkit.",
+    description: [
+      "Valey Trip es un proyecto de exploración en primera persona ambientado en una aldea medieval, desarrollado en Unity 6.3 (6000.3.25f1) con C# y URP.",
+      "El escenario combina edificios, vegetación, agua y un ciclo de día/noche con iluminación y VFX. Incluye un menú principal con panorama 360º, opciones de resolución y sensibilidad, y un menú de pausa integrado con UI Toolkit.",
+      "Mi trabajo incluyó la construcción y organización de la aldea, el controlador en primera persona, el ciclo día/noche, la iluminación, los sistemas de VFX, el postprocesado y los menús de UI Toolkit con guardado de ajustes en PlayerPrefs.",
+    ],
+    engine: "Unity",
+    genre: "Exploración 3D · Primera persona",
+    year: "2026",
+    status: "Proyecto final",
+    role: "Programador y diseñador de nivel",
+    team: "Proyecto académico · repositorio de wassup-999",
+    technologies: ["Unity 6.3", "C#", "URP", "UI Toolkit", "VFX Graph", "Git"],
+    responsibilities: [
+      "Construcción y organización de la aldea medieval y sus escenas.",
+      "Controlador en primera persona y recorrido por el escenario.",
+      "Ciclo de día/noche, iluminación y ajustes de postprocesado.",
+      "Sistemas de partículas y VFX ambientales.",
+      "Menú principal y menú de pausa con UI Toolkit.",
+      "Opciones de resolución y sensibilidad guardadas en PlayerPrefs.",
+    ],
+    mechanics: [
+      "Recorrido libre en primera persona por una aldea medieval.",
+      "Ciclo día/noche con cambios de iluminación.",
+      "Efectos ambientales como luciérnagas, humo, hojas y viento.",
+      "Menú principal con panorama 360º y cámara en movimiento.",
+      "Pausa, opciones y persistencia de ajustes con PlayerPrefs.",
+    ],
+    cover: "assets/images/projects/valey-trip/cover.jpg",
+    coverAlt: "Vista general de la aldea medieval de Valey Trip con casas, puente y río",
+    gallery: [
+      {
+        src: "assets/images/projects/valey-trip/gallery-01.jpg",
+        alt: "Vista de la aldea medieval con el puente sobre el río",
+      },
+      {
+        src: "assets/images/projects/valey-trip/gallery-02.jpg",
+        alt: "Estanque y edificios de la aldea de Valey Trip",
+      },
+    ],
+    galleryNote: "Capturas del proyecto incluidas en el repositorio.",
+    videos: [],
+    links: {
+      repo: "https://github.com/wassup-999/Valey_Trip",
+      play: "",
+    },
+    accent: "#58c9ff",
+    provisional: false,
+  },
+
+  {
     id: "microbe-ops",
     title: "Microbe OPS",
     summary:

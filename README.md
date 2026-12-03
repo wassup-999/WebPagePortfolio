@@ -36,11 +36,13 @@ sin proceso de compilación y sin backend. Funciona directamente en **GitHub Pag
 
 ## Estado actual
 
-El sitio ya utiliza los datos reales del autor y los tres proyectos públicos en los que ha
+El sitio ya utiliza los datos reales del autor y los cinco proyectos públicos en los que ha
 participado:
 
 | Proyecto | Motor | Género | Año | Enlace |
 | --- | --- | --- | --- | --- |
+| Subway Extraction: Line 1 — Relic | Unreal Engine 5.7 | Shooter de extracción · Zombis | 2026 | [wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC](https://github.com/wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC) |
+| Valey Trip | Unity 6.3 | Exploración 3D · Primera persona | 2026 | [wassup-999/Valey_Trip](https://github.com/wassup-999/Valey_Trip) |
 | Microbe OPS | Unity | Estrategia por turnos 2D | 2026 | [Diego27SEN/Microbe_OPS](https://github.com/Diego27SEN/Microbe_OPS) |
 | The Angels of the Road | Unity | Plataformas 2D | 2025 | [sowTecsup/TheAngelOfTheRoad](https://github.com/sowTecsup/TheAngelOfTheRoad) |
 | Ecos de Tinta | Unity | Beat 'em up 2.5D | 2026 | [HaxBv/EcosDeTinta](https://github.com/HaxBv/EcosDeTinta) |
@@ -118,6 +120,12 @@ WebPagePortfolio/
         ├── hero-illustration.svg
         ├── og-cover.png           Imagen para compartir en redes (1200×630)
         └── projects/
+            ├── subway-extraction/
+            │   └── cover.jpg
+            ├── valey-trip/
+            │   ├── cover.jpg
+            │   ├── gallery-01.jpg
+            │   └── gallery-02.jpg
             ├── microbe-ops/
             │   ├── cover.jpg
             │   ├── gallery-01.jpg
@@ -427,8 +435,10 @@ Actualmente están configurados GitHub, itch.io (`https://itch.io/profile/wassup
 - Galería (`gallery`): también 16:9; se muestran en la galería y como miniaturas.
 - Escribe siempre `alt` descriptivo. No uses «imagen» o «captura» sin contexto.
 - Las imágenes se cargan con `loading="lazy"` salvo la ilustración del hero, que tiene prioridad.
-- Las imágenes actuales de los proyectos son **arte oficial de los repositorios**, adaptado a
-  portada y galería. No son capturas de gameplay. La ficha lo indica con `galleryNote`.
+- Las imágenes de Microbe OPS, The Angels of the Road, Ecos de Tinta y Valey Trip proceden de sus
+  repositorios (arte oficial o capturas), adaptadas a portada y galería. La portada de Subway
+  Extraction es una ilustración pixel art creada para el portafolio porque su repositorio no incluye
+  imágenes.
 
 ### Sección «Sobre mí»
 
@@ -494,9 +504,10 @@ No hay una lista fija de filtros que mantener. Si en el futuro quieres filtrar p
 (por ejemplo, `year` o `status`), añade una fila en `index.html` con `data-filter="year"`, replica
 la lógica de `buildFilterGroup` y amplía `matchesFilters` en `js/modules/projects.js`.
 
-Con los tres proyectos actuales, el filtro de motor solo muestra «Unity»; el de género muestra
-«Estrategia por turnos 2D», «Plataformas 2D» y «Beat 'em up 2.5D». Se ampliará automáticamente al
-añadir proyectos.
+Con los cinco proyectos actuales, el filtro de motor muestra «Unity» y «Unreal Engine»; el de
+género muestra «Shooter de extracción · Zombis», «Exploración 3D · Primera persona», «Estrategia
+por turnos 2D», «Plataformas 2D» y «Beat 'em up 2.5D». Se ampliará automáticamente al añadir
+proyectos.
 
 ---
 
@@ -605,15 +616,24 @@ Recomendaciones al personalizar:
 
 Contenido que todavía falta y que **no se ha inventado**:
 
-- **Capturas de gameplay:** las imágenes actuales son arte oficial de los repositorios, no capturas
-  del juego en ejecución.
+- **Capturas de gameplay:** las imágenes de Microbe OPS, The Angels of the Road, Ecos de Tinta y
+  Valey Trip son arte o capturas de sus repositorios, no capturas nuevas de gameplay.
+- **Portada de Subway Extraction:** el repositorio no incluye imágenes, así que la portada es una
+  ilustración pixel art creada para el portafolio.
 - **Vídeos:** no hay vídeos publicados; el campo está preparado.
-- **Enlaces jugables:** ninguno de los tres proyectos tiene una demo o descarga pública enlazada.
+- **Enlaces jugables:** ninguno de los cinco proyectos tiene una demo o descarga pública enlazada.
 - **Redes:** GitHub, itch.io y el correo `sebasquispeperez@gmail.com` están activos. LinkedIn se
   retiró del portafolio.
 
 Notas sobre los datos:
 
+- **Subway Extraction: Line 1 — Relic** se apoya en el repositorio
+  `wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC` y en sus commits. Las aportaciones documentadas de
+  `wassup-999` incluyen la IA de enemigos (común, rápido, tanque y mutante), daño y vida,
+  botiquines, gas tóxico y máscara antigás, game over, victoria y bloqueo/construcción de la escena.
+- **Valey Trip** se apoya en `wassup-999/Valey_Trip`; el historial de commits y el README del menú
+  documentan la aldea medieval, el controlador en primera persona, el ciclo día/noche, los VFX, el
+  postprocesado y los menús de UI Toolkit.
 - **Microbe OPS** se apoya en el repositorio `Diego27SEN/Microbe_OPS`. Las aportaciones documentadas
   de `wassup-999` son el modo online (cliente, lobby y sincronización), la pantalla «Cómo jugar» con
   UI Toolkit, el despliegue del módulo en Unity Gaming Services con CI y ajustes en el núcleo, el
@@ -654,11 +674,14 @@ Notas sobre los datos:
 - **Diseño y código:** plantilla original adaptada para este portafolio.
 - **Iconos:** SVG propios inspirados en formas geométricas.
 - **Ilustración del hero y favicon:** recursos SVG creados para el sitio.
-- **Portadas y galerías de proyectos:** arte oficial de los repositorios
+- **Portadas y galerías de proyectos:** arte oficial o capturas de los repositorios
+  [`wassup-999/Valey_Trip`](https://github.com/wassup-999/Valey_Trip),
   [`Diego27SEN/Microbe_OPS`](https://github.com/Diego27SEN/Microbe_OPS),
   [`sowTecsup/TheAngelOfTheRoad`](https://github.com/sowTecsup/TheAngelOfTheRoad) y
   [`HaxBv/EcosDeTinta`](https://github.com/HaxBv/EcosDeTinta), adaptado a 16:9 y etiquetado en la
-  ficha como arte del proyecto. No son capturas de gameplay.
+  ficha como arte del proyecto. La portada de
+  [`wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC`](https://github.com/wassup-999/SUBWAY_EXTRACTION_LINE_1_RELIC)
+  es una ilustración pixel art creada para el portafolio porque el repositorio no incluye imágenes.
 - **Tipografías:** VT323, Silkscreen y Press Start 2P, disponibles en Google Fonts bajo licencia SIL
   Open Font License.
 - No se incluyen librerías ni recursos de terceros que requieran atribución adicional.
