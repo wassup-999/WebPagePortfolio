@@ -116,14 +116,14 @@ export const projects = [
     gallery: [
       {
         src: "assets/images/projects/valey-trip/gallery-01.jpg",
-        alt: "Vista de la aldea medieval con el puente sobre el río",
+        alt: "Vista nocturna de la aldea de Valey Trip con el estanque y las casas iluminadas",
       },
       {
         src: "assets/images/projects/valey-trip/gallery-02.jpg",
-        alt: "Estanque y edificios de la aldea de Valey Trip",
+        alt: "Calle nocturna de Valey Trip con farolas, pozo y casas iluminadas",
       },
     ],
-    galleryNote: "Capturas del proyecto incluidas en el repositorio.",
+    galleryNote: "Capturas del proyecto en Unity.",
     videos: [],
     links: {
       repo: "https://github.com/wassup-999/Valey_Trip",
