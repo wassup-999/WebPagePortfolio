@@ -70,6 +70,9 @@ están marcadas como reales (`provisional: false`).
 - **Contacto:** GitHub, itch.io y correo configurados.
 - **Extras:** navegación fija, scroll suave, sección activa, barra de progreso, botón «volver
   arriba», animaciones de entrada, enlaces directos a proyectos (`#proyecto/<id>`) y pie de página.
+- **Efectos interactivos:** fondo de estrellas pixel, rastro del puntero, partículas al hacer clic,
+  parallax del hero, inclinación 3D de las tarjetas, brillo en botones, glitch en títulos y
+  encendido CRT al cargar.
 
 La página se genera en el navegador a partir de tres fuentes de datos:
 
@@ -95,7 +98,8 @@ WebPagePortfolio/
 │   ├── components.css             Botones, chips, tarjetas, skills, modal y galería
 │   ├── animations.css             Entradas, flotación, diálogo y reduced-motion
 │   ├── responsive.css             Breakpoints, menú móvil e impresión
-│   └── pixel.css                  Capa pixel art: tipografías, bordes, sombras y scanlines
+│   ├── pixel.css                  Capa pixel art: tipografías, bordes, sombras y scanlines
+│   └── fx.css                     Interacciones: tilt, brillos, glitch, CRT y partículas
 │
 ├── js/
 │   ├── main.js                    Punto de entrada; inicializa los módulos
@@ -111,7 +115,8 @@ WebPagePortfolio/
 │       ├── reveal.js              Animaciones con IntersectionObserver
 │       ├── projects.js            Tarjetas, filtros y estado vacío
 │       ├── project-dialog.js      Ficha detallada, galería, historial y hash
-│       └── skills.js              Renderizado de habilidades
+│       ├── skills.js              Renderizado de habilidades
+│       └── fx.js                  Estrellas, partículas, parallax y tilt de tarjetas
 │
 └── assets/
     ├── icons/
@@ -147,7 +152,7 @@ WebPagePortfolio/
 - Los módulos de `js/modules/` no contienen datos personales ni de proyectos.
 - Para añadir un juego solo se edita `js/data/projects.js` (y se añaden sus imágenes).
 - Los estilos están separados por responsabilidad y se cargan en este orden: base → layout →
-  components → animations → responsive → pixel.
+  components → animations → responsive → pixel → fx.
 - La ficha de proyecto se comunica con las tarjetas mediante el evento `project:open`, de modo que
   la lógica del modal está desacoplada del renderizado de tarjetas.
 
@@ -535,6 +540,8 @@ que se carga al final:
 
 - La estética pixel art se apoya en bordes duros, sombras escalonadas (`box-shadow` sin difuminado),
   esquinas rectas, rejilla y scanlines de fondo.
+- `css/fx.css` añade la capa de interacción: tilt de tarjetas, brillo de botones, glitch, animación
+  CRT y transiciones del diálogo.
 - Las fuentes se cargan desde Google Fonts: **VT323** para lectura, **Silkscreen** para títulos y
   etiquetas y **Press Start 2P** para botones y microetiquetas. Si prefieres evitar peticiones
   externas, cambia las variables `--font-*` por pilas del sistema.
@@ -598,8 +605,10 @@ El sitio incluye:
 - `<dialog>` nativo con cierre por `Esc`, foco atrapado y restauración del foco al cerrar.
 - `aria-pressed` en filtros, `aria-live` en el contador y etiquetas `aria-label` en controles.
 - Imágenes con `alt`, iconos decorativos con `aria-hidden` y contraste revisado.
-- Respeto por `prefers-reduced-motion`: las animaciones se desactivan y el scroll deja de ser
-  suave.
+- Respeto por `prefers-reduced-motion`: se desactivan el CRT, los glitchs, el parallax, el tilt, el
+  rastro del puntero y las animaciones; las estrellas quedan estáticas.
+- Los canvas de efectos son decorativos (`aria-hidden`), no capturan clics y no sustituyen ningún
+  contenido.
 - Sin librerías; las únicas peticiones externas son las imágenes y las tipografías de Google Fonts.
 
 Recomendaciones al personalizar:

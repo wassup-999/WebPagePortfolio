@@ -1,0 +1,319 @@
+/* ==========================================================================
+   FX — Capa de interacción y movimiento sobre el tema pixel art.
+   Solo decoración: no altera textos, datos ni estructura del contenido.
+   ========================================================================== */
+
+/* Capas de canvas generadas por js/modules/fx.js */
+.fx-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.fx-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scanlines en movimiento lento. */
+body::before {
+  animation: fx-scanlines 12s linear infinite;
+}
+
+/* Encendido CRT al cargar. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0 2px, transparent 2px 4px),
+    #080811;
+  animation: fx-crt-on 900ms steps(8, end) forwards;
+}
+
+/* ------------------------------- Hero ----------------------------------- */
+.hero {
+  --fx-x: 0;
+  --fx-y: 0;
+}
+
+.hero-art {
+  transform: translate(calc(var(--fx-x) * 10px), calc(var(--fx-y) * 10px));
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
+.hero-badges {
+  transform: translate(calc(var(--fx-x) * -18px), calc(var(--fx-y) * -18px));
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
+.hero-grid-bg {
+  transform: translate(calc(var(--fx-x) * -14px), calc(var(--fx-y) * -14px)) scale(1.03);
+  transition: transform 120ms linear;
+}
+
+.hero-art::after {
+  animation: fx-grid-drift 9s linear infinite;
+}
+
+.hero-role::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 0.15em;
+  color: var(--teal);
+  animation: fx-blink 1.05s steps(1, end) infinite;
+}
+
+/* --------------------------- Títulos y botones --------------------------- */
+.section-head h2:hover,
+.dialog-hero-content h2:hover,
+.project-card:hover .card-title,
+.project-card:focus-visible .card-title {
+  animation: fx-glitch 320ms steps(2, end);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 55%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-18deg);
+  transition: left 380ms steps(5, end);
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+/* ------------------------------ Tarjetas -------------------------------- */
+.project-card.is-tilting {
+  transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    translate(-2px, -2px);
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.85;
+  background:
+    linear-gradient(var(--card-accent, var(--accent)), var(--card-accent, var(--accent))) left
+      top / 18px 4px no-repeat,
+    linear-gradient(var(--card-accent, var(--accent)), var(--card-accent, var(--accent))) left
+      top / 4px 18px no-repeat,
+    linear-gradient(var(--card-accent, var(--accent)), var(--card-accent, var(--accent))) right
+      bottom / 18px 4px no-repeat,
+    linear-gradient(var(--card-accent, var(--accent)), var(--card-accent, var(--accent))) right
+      bottom / 4px 18px no-repeat;
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0 2px,
+    transparent 2px 4px
+  );
+  opacity: 0.35;
+}
+
+.card-media img {
+  transition:
+    transform 0.7s var(--ease-out),
+    filter 0.3s steps(3, end);
+}
+
+.project-card:hover .card-media img,
+.project-card:focus-visible .card-media img {
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.skill-card:hover {
+  box-shadow:
+    8px 8px 0 #000,
+    inset 0 0 0 2px var(--skill-accent, var(--accent));
+}
+
+/* ------------------------------ Contacto -------------------------------- */
+.contact-icon {
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end);
+}
+
+a.contact-card:hover .contact-icon {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+/* ------------------------------- Galería -------------------------------- */
+.gallery-thumb {
+  transition:
+    opacity 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end);
+}
+
+.gallery-thumb:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* ------------------------------- Diálogo -------------------------------- */
+.project-dialog[open] .dialog-surface {
+  animation: fx-dialog-in 280ms steps(4, end);
+}
+
+/* ------------------------------ Animaciones ----------------------------- */
+@keyframes fx-scanlines {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 4px, 0 0, 0 0;
+  }
+}
+
+@keyframes fx-crt-on {
+  0% {
+    opacity: 1;
+    transform: scaleY(0.015) scaleX(1.02);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1) scaleX(1);
+  }
+}
+
+@keyframes fx-grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 24px, 24px 0;
+  }
+}
+
+@keyframes fx-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-glitch {
+  0%,
+  100% {
+    transform: translate(0);
+    text-shadow: 3px 3px 0 #000;
+  }
+  20% {
+    transform: translate(-2px, 1px);
+    text-shadow:
+      2px 0 var(--teal),
+      -2px 0 var(--accent),
+      3px 3px 0 #000;
+  }
+  40% {
+    transform: translate(2px, -1px);
+    text-shadow:
+      -2px 0 var(--teal),
+      2px 0 var(--amber),
+      3px 3px 0 #000;
+  }
+  60% {
+    transform: translate(-1px, 0);
+    text-shadow:
+      2px 0 var(--accent),
+      -2px 0 var(--teal),
+      3px 3px 0 #000;
+  }
+}
+
+@keyframes fx-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------- Movimiento reducido ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .hero-art::after,
+  .hero-role::after,
+  .btn::after,
+  .project-card:hover .card-title,
+  .project-card:focus-visible .card-title,
+  .section-head h2:hover,
+  .dialog-hero-content h2:hover,
+  .project-dialog[open] .dialog-surface {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  .hero-art,
+  .hero-badges,
+  .hero-grid-bg,
+  .project-card.is-tilting {
+    transform: none !important;
+  }
+
+  .btn::after {
+    display: none;
+  }
+}
